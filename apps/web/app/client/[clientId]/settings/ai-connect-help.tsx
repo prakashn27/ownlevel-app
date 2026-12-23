@@ -34,7 +34,7 @@ export function AiConnectHelp({ link }: { link: string }) {
             <h3>{t("aiHow.claudeTitle")}</h3>
             {steps("claude", 4)}
             <h3>{t("aiHow.chatgptTitle")}</h3>
-            {steps("chatgpt", 3)}
+            {steps("chatgpt", 5)}
             <p className="text-sm text-muted-foreground">{t("aiHow.note")}</p>
             <div className="flex gap-2">
               <Button type="button" variant="outline" onClick={async () => { await navigator.clipboard.writeText(t("aiHow.message", { link })); setCopied(true); setTimeout(() => setCopied(false), 2000); }}>

@@ -406,7 +406,7 @@ curl -i -X POST https://mcp.ownlevel.app/mcp -H 'authorization: Bearer garbage' 
 
 **4. Real client, end to end**
 
-1. Add the server: `claude mcp add --transport http ownlevel https://mcp.ownlevel.app/mcp`, then run `/mcp` and choose Authenticate. (In Claude or ChatGPT, add a custom connector with that URL.)
+1. Add the server: `claude mcp add --transport http ownlevel https://mcp.ownlevel.app/mcp`, then run `/mcp` and choose Authenticate. (In Claude, add a custom connector with that URL; in ChatGPT, use Plugins > plus button > Add custom MCP server.)
 2. In the browser: sign in at `app.ownlevel.app`, pick the agency, approve the consent screen. You return to the client, which now lists the tool.
 3. Ask: "Set my agency's brand color to #0ea5e9."
 4. Confirm: the agency's color changed in the app, or `select slug, branding from agencies where slug = '<slug>';`.
@@ -513,7 +513,7 @@ Both apps call the link from their own servers, so it must be public https (not 
 
 **What the client shares with customers** (copy from client settings > Booking page > "Link for AI assistants"):
 
-> Book with your AI assistant: add this link as a connector, then ask "Book a haircut tomorrow at 10". `https://mcp.ownlevel.app/book/{agency}/{client}/mcp`
+> Book with your AI assistant: add this link as a custom connector in Claude or a custom MCP server under Plugins in ChatGPT, then ask "Book a haircut tomorrow at 10". `https://mcp.ownlevel.app/book/{agency}/{client}/mcp`
 
 **Claude** (claude.ai or the desktop app)
 
@@ -526,10 +526,14 @@ Both apps call the link from their own servers, so it must be public https (not 
 
 **ChatGPT**
 
-1. Open Settings > Connectors > Advanced and turn on **Developer mode** (custom connectors are only offered on some plans; on Business, Enterprise and Edu a workspace admin may have to allow it).
-2. Back in Connectors, choose **Create**, name it, paste the link as the MCP server URL and set authentication to **No authentication**. Accept the warning that it is a custom connector.
-3. In a new chat, add the connector from the + menu (Developer mode) so it is available in that chat.
-4. Ask: "Book a haircut tomorrow at 10am." ChatGPT asks for approval before running the booking tool; approve it after checking the details.
+1. Open ChatGPT on the web and click **Plugins** in the left sidebar (https://chatgpt.com/plugins).
+2. Click the plus button and choose **Add custom MCP server**.
+3. Name it, paste the link as the **Server URL** and set authentication to **No authentication**. Accept the risk warning and choose **Create as a plugin**.
+4. Install the plugin from your personal plugins (or the workspace where you created it).
+5. In a new chat, type `@` and select the plugin, then ask: "Book a haircut tomorrow at 10am." ChatGPT asks for approval before running the booking tool; approve it after checking the details.
+6. On workspace accounts an admin may have to allow custom MCP servers first.
+
+Source: [OpenAI, Add custom MCP server](https://developers.openai.com/api/docs/guides/custom-mcp-server).
 
 **What a good run looks like**
 
